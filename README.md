@@ -1,10 +1,49 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="AndesOps for Azure DevOps: Terraform reviews in Azure Repos" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/AndesOps/andesops-azure-devops/actions/workflows/ci.yml"><img src="https://github.com/AndesOps/andesops-azure-devops/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/status-early%20version-f28c38" alt="Early version">
+  <img src="https://img.shields.io/badge/engine-v0.1.0--alpha.5-134152" alt="AndesOps engine v0.1.0-alpha.5">
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#set-up">Set up</a> ·
+  <a href="#parameters">Parameters</a> ·
+  <a href="#security">Security</a> ·
+  <a href="https://github.com/AndesOps/andesops-docs/blob/main/docs/azure-devops.md">Full guide</a>
+</p>
+
 # AndesOps for Azure DevOps
 
-Azure Pipelines template that reviews a Terraform plan with
+An Azure Pipelines template that reviews a Terraform plan with
 [AndesOps](https://github.com/AndesOps/andesops) and writes the result as a comment in the pull
-request of Azure Repos. Later runs update the same comment.
+request of Azure Repos: **what changes, what depends on it and what to check**. Later runs update
+the same comment.
 
-> Early version. It was tested against a simulated Azure DevOps, not yet in a real organization.
+> [!IMPORTANT]
+> **Early version.** It was tested against a simulated Azure DevOps, not yet in a real
+> organization, and it has no release. Try it in a test project first and
+> [tell us how it went](https://github.com/AndesOps/andesops-azure-devops/issues). No software
+> license has been chosen yet.
+
+## What it does
+
+```mermaid
+flowchart LR
+    A[Terraform plan] --> B[AndesOps engine<br>exact version]
+    B --> C[Comment in the pull request]
+    B --> D[Run summary]
+    B --> E{failOn or policy?}
+    E -->|blocked| F[The pipeline fails]
+    E -->|passed| G[The pipeline continues]
+```
+
+It needs no personal token, and it blocks nothing until you ask for it.
+
+## Quick start
 
 ```yaml
 resources:
@@ -55,8 +94,16 @@ change without your review.
 | `comment` | `true` | Write the review as a pull request comment |
 | `name` | none | Separates several reviews in one pull request, such as `dev` and `prod` |
 
-Later steps of the job can read the variables `ANDESOPS_ATTENTION` and `ANDESOPS_DECISION`. The
-review is always in the log and in the run summary. If the policy blocks the plan, the comment
+## Results
+
+Later steps of the job can read two variables:
+
+| Variable | Values |
+| --- | --- |
+| `ANDESOPS_ATTENTION` | `high`, `medium`, `low` or `none`; empty if the plan is not valid |
+| `ANDESOPS_DECISION` | `advisory`, `policy_passed`, `blocked_by_policy`, `indeterminate` or `invalid` |
+
+The review is always in the log and in the run summary. If the policy blocks the plan, the comment
 is written first and the step fails afterwards.
 
 ## Security
@@ -73,8 +120,10 @@ is written first and the step fails afterwards.
 - A policy file read from the pull request can be weakened by its author. See
   [how to protect it](https://github.com/AndesOps/andesops/blob/main/docs/policy.md#protect-the-policy).
 
+## Requirements
+
 It needs a Linux agent with Git and access to github.com. Self-hosted agents also need Python
-3.12 in their tool cache. Azure DevOps Server was not tested.
+3.12 in their tool cache, and every agent needs Terraform for your plan. Azure DevOps Server was not tested.
 
 ## Development
 
