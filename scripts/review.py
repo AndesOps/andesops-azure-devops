@@ -55,6 +55,8 @@ def arguments(env):
         args.append(f"--fail-on={fail_on}")
     if flag("includeAddresses", env.get("ANDESOPS_ADDRESSES", "false")):
         args.append("--include-addresses")
+    if flag("opentofu", env.get("ANDESOPS_OPENTOFU", "false")):
+        args.append("--opentofu")
     return args
 
 

@@ -18,6 +18,10 @@ parameters:
   - name: includeAddresses
     type: boolean
     default: false
+  # The plan was made by OpenTofu, without -target or -exclude.
+  - name: opentofu
+    type: boolean
+    default: false
   # Write the review as a comment when the pipeline validates a pull request of Azure Repos.
   - name: comment
     type: boolean
@@ -58,6 +62,7 @@ steps:
       ANDESOPS_POLICY: ${{ parameters.policy }}
       ANDESOPS_FAIL_ON: ${{ parameters.failOn }}
       ANDESOPS_ADDRESSES: ${{ parameters.includeAddresses }}
+      ANDESOPS_OPENTOFU: ${{ parameters.opentofu }}
       ANDESOPS_COMMENT: ${{ parameters.comment }}
       ANDESOPS_NAME: ${{ parameters.name }}
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)

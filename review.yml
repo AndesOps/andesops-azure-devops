@@ -18,6 +18,10 @@ parameters:
   - name: includeAddresses
     type: boolean
     default: false
+  # The plan was made by OpenTofu, without -target or -exclude.
+  - name: opentofu
+    type: boolean
+    default: false
   # Write the review as a comment when the pipeline validates a pull request of Azure Repos.
   - name: comment
     type: boolean
@@ -37,7 +41,7 @@ steps:
       set -euo pipefail
       export GIT_TERMINAL_PROMPT=0
       # Git checks the content against the commit identifier, so it cannot change later.
-      commit=55169021e16c06bd85347f320e04132f44123f47
+      commit=13592481622d6d4f53e9fae412cc3a48473383ab
       engine=$(mktemp -d "$AGENT_TEMPDIRECTORY/andesops.XXXXXX")
       git init -q "$engine"
       git -C "$engine" fetch -q --depth 1 https://github.com/AndesOps/andesops "$commit"
@@ -106,6 +110,8 @@ steps:
               args.append(f"--fail-on={fail_on}")
           if flag("includeAddresses", env.get("ANDESOPS_ADDRESSES", "false")):
               args.append("--include-addresses")
+          if flag("opentofu", env.get("ANDESOPS_OPENTOFU", "false")):
+              args.append("--opentofu")
           return args
 
 
@@ -235,6 +241,7 @@ steps:
       ANDESOPS_POLICY: ${{ parameters.policy }}
       ANDESOPS_FAIL_ON: ${{ parameters.failOn }}
       ANDESOPS_ADDRESSES: ${{ parameters.includeAddresses }}
+      ANDESOPS_OPENTOFU: ${{ parameters.opentofu }}
       ANDESOPS_COMMENT: ${{ parameters.comment }}
       ANDESOPS_NAME: ${{ parameters.name }}
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)

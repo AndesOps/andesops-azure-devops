@@ -75,6 +75,15 @@ class ReviewTests(unittest.TestCase):
     def writes(self):
         return [call for call in self.server.calls if call[0] != "GET"]
 
+    def test_opentofu_plans_need_to_be_declared(self):
+        plan = json.loads(RENAME.read_text())
+        del plan["complete"]
+        path = self.folder / "tofu.json"
+        path.write_text(json.dumps(plan))
+        self.assertEqual(self.run_review(ANDESOPS_PLAN=str(path))[0], 3)
+        self.assertEqual(self.run_review(ANDESOPS_PLAN=str(path), ANDESOPS_OPENTOFU="True")[0], 0)
+        self.assertEqual(self.run_review(ANDESOPS_OPENTOFU="yes")[0], 3)
+
     def test_first_review_is_added_and_reported(self):
         code, out = self.run_review()
         self.assertEqual(code, 0)
