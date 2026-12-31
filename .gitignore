@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.tfstate*
+*.tfplan
+*.plan.json
+!tests/fixtures/rename.plan.json

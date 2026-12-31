@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check that the template is valid YAML
+        run: ruby -ryaml -e 'YAML.load_file("review.yml").fetch("steps")'
+      - run: |
+          ANDESOPS_ENGINE=$(scripts/fetch_engine.sh)
+          export ANDESOPS_ENGINE
+          python -W error -m unittest discover -s tests
