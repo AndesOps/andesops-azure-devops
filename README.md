@@ -26,8 +26,7 @@ the same comment.
 > [!IMPORTANT]
 > **Early version.** It was tested against a simulated Azure DevOps, not yet in a real
 > organization, and it has no release. Try it in a test project first and
-> [tell us how it went](https://github.com/AndesOps/andesops-azure-devops/issues). No software
-> license has been chosen yet.
+> [tell us how it went](https://github.com/AndesOps/andesops-azure-devops/issues).
 
 ## What it does
 
@@ -134,3 +133,9 @@ It needs a Linux agent with Git and access to github.com. Self-hosted agents als
 python3 scripts/build.py
 ANDESOPS_ENGINE=$(scripts/fetch_engine.sh) python3 -m unittest discover -s tests
 ```
+
+## License
+
+[Apache License 2.0](LICENSE). You can use, change and share it, also in a company. If you
+share it, include the license, keep the notices and say which files you changed. It comes without
+warranty.
