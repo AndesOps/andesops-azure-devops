@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, os.environ["ANDESOPS_ENGINE"])
 
 from andesops.cli import main as andesops  # noqa: E402
-from andesops.markdown import render  # noqa: E402
+from andesops.output.markdown import render  # noqa: E402
 
 MAX_COMMENT = 60_000  # Longer reviews are cut instead of rejected.
 MAX_TRIES = 3

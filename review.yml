@@ -41,7 +41,7 @@ steps:
       set -euo pipefail
       export GIT_TERMINAL_PROMPT=0
       # Git checks the content against the commit identifier, so it cannot change later.
-      commit=a0f95986003c23d89be36aedde4b5b64f8f6a6e2
+      commit=b9c3736906853803e9751f38f98d710d953d0941
       engine=$(mktemp -d "$AGENT_TEMPDIRECTORY/andesops.XXXXXX")
       git init -q "$engine"
       git -C "$engine" fetch -q --depth 1 https://github.com/AndesOps/andesops "$commit"
@@ -74,7 +74,7 @@ steps:
       sys.path.insert(0, os.environ["ANDESOPS_ENGINE"])
 
       from andesops.cli import main as andesops  # noqa: E402
-      from andesops.markdown import render  # noqa: E402
+      from andesops.output.markdown import render  # noqa: E402
 
       MAX_COMMENT = 60_000  # Longer reviews are cut instead of rejected.
       MAX_TRIES = 3
