@@ -41,7 +41,7 @@ steps:
       set -euo pipefail
       export GIT_TERMINAL_PROMPT=0
       # Git checks the content against the commit identifier, so it cannot change later.
-      commit=b9c3736906853803e9751f38f98d710d953d0941
+      commit=f869849740c6d4f8c2481a816c228f1c98d71bc8
       engine=$(mktemp -d "$AGENT_TEMPDIRECTORY/andesops.XXXXXX")
       git init -q "$engine"
       git -C "$engine" fetch -q --depth 1 https://github.com/AndesOps/andesops "$commit"
